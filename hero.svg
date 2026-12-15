@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="t"><title id="t">Лабораторна колба з шарами кави, молока й піни</title>
+<defs><clipPath id="f"><path d="M165 60H235V150L305 300Q315 330 285 332H115Q85 330 95 300L165 150Z"/></clipPath></defs>
+<circle cx="200" cy="205" r="170" fill="#CFE3D9"/>
+<g clip-path="url(#f)"><rect x="80" y="270" width="240" height="70" fill="#5A3320"/><rect x="80" y="238" width="240" height="32" fill="#E6CFAE"/><rect x="80" y="214" width="240" height="24" fill="#FFF6E6"/></g>
+<path d="M165 60H235V150L305 300Q315 330 285 332H115Q85 330 95 300L165 150Z" fill="#fff" fill-opacity=".25" stroke="#12302B" stroke-width="6" stroke-linejoin="round"/>
+<rect x="152" y="44" width="96" height="20" rx="7" fill="#F2B705" stroke="#12302B" stroke-width="5"/>
+<g stroke="#12302B" stroke-width="4" stroke-linecap="round"><path d="M178 95h22M178 118h14M178 141h22"/></g>
+<g fill="#F2B705"><circle cx="190" cy="300" r="7"/><circle cx="225" cy="285" r="5"/><circle cx="208" cy="320" r="4"/></g>
+<g fill="#fff"><circle cx="150" cy="225" r="4"/><circle cx="250" cy="226" r="5"/></g>
+</svg>

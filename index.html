@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>КаваLab — кав’ярня з конструктором напою</title>
+<meta name="claude:search" content="Сайт вигаданої кав’ярні КаваLab. Тут можна скласти власний напій у конструкторі з обʼємом, молоком і сиропами та одразу побачити ціну, переглянути меню з фільтрами та надіслати форму зворотного зв’язку. Світла й темна тема, одна сторінка з вкладками. Схоже на навчальний проєкт кав’ярні.">
+<meta property="og:title" content="КаваLab — склади свій напій">
+<meta property="og:description" content="Конструктор кави з динамічною ціною, меню та контакти.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js" defer></script>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{colors:{ink:'#12302B',mint:'#E3EFE8',amber:'#F2B705'},fontFamily:{head:['Unbounded','sans-serif'],body:['Onest','system-ui','sans-serif']}}}};
+</script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:#E3EFE8}
+html.dark body{background:#0C1F1C}
+.view{display:none}.view.on{display:block}
+:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="font-body text-ink dark:text-mint min-h-screen">
+<header class="sticky top-0 z-10 bg-mint/95 dark:bg-[#0C1F1C]/95 border-b border-ink/20 dark:border-mint/20 backdrop-blur">
+  <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3 justify-between">
+    <a href="#home" class="font-head font-bold text-xl">КаваLab</a>
+    <nav aria-label="Основна навігація" class="flex gap-1 text-sm overflow-x-auto">
+      <a href="#home" data-nav="home" class="px-3 py-2 rounded-md">Головна</a>
+      <a href="#builder" data-nav="builder" class="px-3 py-2 rounded-md">Конструктор</a>
+      <a href="#menu" data-nav="menu" class="px-3 py-2 rounded-md">Меню</a>
+      <a href="#contact" data-nav="contact" class="px-3 py-2 rounded-md">Контакти</a>
+    </nav>
+    <button id="theme" type="button" class="px-3 py-2 rounded-md border border-ink/40 dark:border-mint/40 text-sm" aria-label="Перемкнути тему">Тема</button>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 py-8">
+<section id="home" class="view">
+  <h1 class="font-head font-bold text-3xl sm:text-5xl leading-tight max-w-2xl">Склади каву, як формулу</h1>
+  <p class="mt-4 max-w-xl text-lg">Обери напій, обʼєм, молоко й сиропи. Ціна перераховується одразу, а готовий склад можна додати до замовлення.</p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a href="#builder" class="px-5 py-3 rounded-md bg-ink text-mint dark:bg-amber dark:text-ink font-bold">Скласти напій</a>
+    <a href="#menu" class="px-5 py-3 rounded-md border-2 border-ink dark:border-mint font-bold">Дивитись меню</a>
+  </div>
+  <img src="hero.svg" alt="Колба з шарами еспресо, молока й піни" width="320" height="320" class="mt-8 w-56 sm:w-72 h-auto">
+  <ul class="mt-10 grid sm:grid-cols-3 gap-4" id="facts"></ul>
+  <div id="rev" class="swiper mt-10 rounded-lg border-2 border-ink dark:border-mint" aria-label="Відгуки гостей"><div class="swiper-wrapper"></div><div class="swiper-pagination"></div></div>
+</section>
+
+<section id="builder" class="view">
+  <h2 class="font-head font-bold text-2xl mb-6">Конструктор напою</h2>
+  <div class="grid lg:grid-cols-3 gap-6">
+    <form id="bform" class="lg:col-span-2 space-y-5" novalidate>
+      <fieldset><legend class="font-bold mb-2">Основа</legend><div id="g-base" class="flex flex-wrap gap-2"></div></fieldset>
+      <fieldset><legend class="font-bold mb-2">Обʼєм</legend><div id="g-size" class="flex flex-wrap gap-2"></div></fieldset>
+      <fieldset><legend class="font-bold mb-2">Молоко</legend><div id="g-milk" class="flex flex-wrap gap-2"></div><p id="milk-note" class="text-sm mt-2 hidden">До цієї основи молоко не додається.</p></fieldset>
+      <fieldset><legend class="font-bold mb-2">Сиропи</legend><div id="g-syrup" class="flex flex-wrap gap-2"></div></fieldset>
+      <fieldset><legend class="font-bold mb-2">Додатково</legend><div id="g-extra" class="flex flex-wrap gap-2"></div></fieldset>
+      <div>
+        <label for="qty" class="font-bold block mb-2">Кількість (1–10)</label>
+        <input id="qty" type="text" inputmode="numeric" value="1" class="w-24 px-3 py-2 rounded-md border border-ink/50 dark:border-mint/50 bg-white dark:bg-[#12302B]" aria-describedby="qty-err">
+        <p id="qty-err" class="text-red-700 dark:text-red-300 text-sm mt-1" role="alert"></p>
+      </div>
+    </form>
+    <aside class="lg:sticky lg:top-24 self-start rounded-lg border-2 border-ink dark:border-mint p-5" aria-live="polite">
+      <h3 class="font-head font-bold">Твій напій</h3>
+      <p id="sum" class="mt-2 text-sm"></p>
+      <p class="mt-4 font-head text-3xl font-bold"><span id="price">0</span> ₴</p>
+      <button id="add" type="button" class="mt-4 w-full px-4 py-3 rounded-md bg-ink text-mint dark:bg-amber dark:text-ink font-bold">Додати до замовлення</button>
+      <h3 class="font-head font-bold mt-6">Замовлення</h3>
+      <ul id="cart" class="mt-2 space-y-2 text-sm"></ul>
+      <p class="mt-3 font-bold">Разом: <span id="total">0</span> ₴</p>
+    </aside>
+  </div>
+</section>
+
+<section id="menu" class="view">
+  <h2 class="font-head font-bold text-2xl mb-4">Меню</h2>
+  <div class="flex flex-wrap gap-3 mb-5">
+    <div id="cats" class="flex flex-wrap gap-2"></div>
+    <label class="sr-only" for="q">Пошук у меню</label>
+    <input id="q" type="search" placeholder="Пошук" class="px-3 py-2 rounded-md border border-ink/50 dark:border-mint/50 bg-white dark:bg-[#12302B]">
+  </div>
+  <p id="menu-state" class="mb-3" role="status"></p>
+  <ul id="menu-list" class="grid sm:grid-cols-2 gap-4"></ul>
+</section>
+
+<section id="contact" class="view">
+  <h2 class="font-head font-bold text-2xl mb-4">Напиши нам</h2>
+  <form id="cform" class="max-w-lg space-y-4" novalidate>
+    <div><label for="name" class="font-bold block mb-1">Імʼя</label><input id="name" autocomplete="name" class="w-full px-3 py-2 rounded-md border border-ink/50 dark:border-mint/50 bg-white dark:bg-[#12302B]"><p class="err text-red-700 dark:text-red-300 text-sm mt-1" role="alert"></p></div>
+    <div><label for="email" class="font-bold block mb-1">Email</label><input id="email" type="email" autocomplete="email" class="w-full px-3 py-2 rounded-md border border-ink/50 dark:border-mint/50 bg-white dark:bg-[#12302B]"><p class="err text-red-700 dark:text-red-300 text-sm mt-1" role="alert"></p></div>
+    <div><label for="phone" class="font-bold block mb-1">Телефон</label><input id="phone" type="tel" placeholder="+380 (__) ___-__-__" autocomplete="tel" class="w-full px-3 py-2 rounded-md border border-ink/50 dark:border-mint/50 bg-white dark:bg-[#12302B]"><p class="err text-red-700 dark:text-red-300 text-sm mt-1" role="alert"></p></div>
+    <div><label for="msg" class="font-bold block mb-1">Повідомлення</label><textarea id="msg" rows="4" class="w-full px-3 py-2 rounded-md border border-ink/50 dark:border-mint/50 bg-white dark:bg-[#12302B]"></textarea><p class="err text-red-700 dark:text-red-300 text-sm mt-1" role="alert"></p></div>
+    <button class="px-5 py-3 rounded-md bg-ink text-mint dark:bg-amber dark:text-ink font-bold">Надіслати</button>
+    <p id="ok" class="font-bold" role="status"></p>
+  </form>
+  <p class="mt-8 text-sm">Навчальний проєкт: дані форми нікуди не надсилаються.</p>
+</section>
+</main>
+
+
+
+<script src="data-fallback.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
